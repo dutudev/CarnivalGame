@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3943358482412439926}
   - component: {fileID: 6561756750687325560}
+  - component: {fileID: 5055468814433616296}
   m_Layer: 0
   m_Name: ObjectThrow
   m_TagString: Untagged
@@ -79,7 +80,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 8
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -91,3 +92,18 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &5055468814433616296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9058738578027776396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6ac51924efa8d26c9675bdb9f9cad84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  timeTol1: 0.2
+  timetol2: 0.4
+  timetol3: 0.6
