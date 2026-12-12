@@ -6,8 +6,14 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Main/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Scenes/Dalia/MainMenu.unity
+    guid: a5f9caf06c71e9f4eb8097c3e2326cc4
+  - enabled: 1
+    path: Assets/Scenes/Vlad/Game.unity
+    guid: abab71469d625685c9063eebd470f52d
+  - enabled: 1
+    path: Assets/Scenes/Dalia/Game 1.unity
+    guid: 39016e636533f294fb6cd92bcb6b9c32
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
