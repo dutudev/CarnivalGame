@@ -19,15 +19,16 @@ public class Throwable : MonoBehaviour
 
     private List<GameObject> _hitables = new List<GameObject>();
 
-    private void Start()
+    private void Awake()
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _rigidbody2D = GetComponent<Rigidbody2D>();
     }
 
-    public void Throw(Vector2 targetPos, int layer)
+    public void Throw(Vector2 targetPos, int layer, Sprite sprite)
     {
         _targetPos = targetPos;
+        _spriteRenderer.sprite = sprite;
         if (_targetPos.y <= -2.68f) _targetPos.y = -2.68f;
         if (_targetPos.y >= 1.4f) _targetPos.y = 1.4f;
         _layer = layer;
@@ -76,6 +77,16 @@ public class Throwable : MonoBehaviour
         if(_progress >= 1 && !_hit)
         {
             _hit = true;
+
+            foreach (var hitable in _hitables)
+            {
+                var yo = hitable.GetComponent<Target>();
+                if (yo?.GetLayer() == _layer)
+                {
+                    yo.Hit();
+                }
+            }
+            
             switch (_layer)
             {
                 case 0:
