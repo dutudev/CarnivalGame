@@ -211,7 +211,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Game 1
+          m_StringArgument: Game
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &251509899
@@ -417,7 +417,7 @@ RectTransform:
   m_GameObject: {fileID: 465018738}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 8.467288, y: 1.0277599, z: 1.0277598}
+  m_LocalScale: {x: 8.467288, y: 1.1716462, z: 1.0277598}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1030357312}
