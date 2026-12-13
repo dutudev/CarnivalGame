@@ -14,14 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TargetSO
   targetName: ciucas
   targetFront:
-  - {fileID: 0}
   - {fileID: 21300000, guid: 6e50dadb5bb1930569b3f4f4fd74627d, type: 3}
   - {fileID: 21300000, guid: 532da8849a5c64f4fb8350b179966359, type: 3}
   targetMiddle:
-  - {fileID: 0}
   - {fileID: 21300000, guid: e73ec5e6eed53a3769c74b163824c781, type: 3}
   - {fileID: 21300000, guid: dd9152c639f12c441b55dcd319699b63, type: 3}
   targetBack:
-  - {fileID: 0}
   - {fileID: 21300000, guid: 6097fcff3ac301066bbe152d22762af6, type: 3}
   - {fileID: 21300000, guid: 0f8edfb723a664b638ebc324cfeb796f, type: 3}

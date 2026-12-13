@@ -14,14 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TargetSO
   targetName: bikechair
   targetFront:
-  - {fileID: 21300000, guid: 9bc81e7319fdf4608b4709140735563e, type: 3}
-  - {fileID: 21300000, guid: 9bc81e7319fdf4608b4709140735563e, type: 3}
+  - {fileID: 21300000, guid: abe2ed1812ed8d24d89b3c5d8ba10810, type: 3}
   - {fileID: 21300000, guid: 9bc81e7319fdf4608b4709140735563e, type: 3}
   targetMiddle:
-  - {fileID: 21300000, guid: 2dfd7bf5d1f9b8f7f9485d79c49bd4be, type: 3}
-  - {fileID: 21300000, guid: 2dfd7bf5d1f9b8f7f9485d79c49bd4be, type: 3}
+  - {fileID: 21300000, guid: 35bc164813b4073f4b316b3f87c5df7a, type: 3}
   - {fileID: 21300000, guid: 2dfd7bf5d1f9b8f7f9485d79c49bd4be, type: 3}
   targetBack:
-  - {fileID: 21300000, guid: 7c9729dd5b48a8169afadb44f3a35d7c, type: 3}
-  - {fileID: 21300000, guid: 7c9729dd5b48a8169afadb44f3a35d7c, type: 3}
+  - {fileID: 21300000, guid: 5dd69e91927bc3b27892e39535f9f128, type: 3}
   - {fileID: 21300000, guid: 7c9729dd5b48a8169afadb44f3a35d7c, type: 3}
