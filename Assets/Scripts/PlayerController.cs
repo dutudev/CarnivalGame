@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Random = UnityEngine.Random;
 
 public class PlayerController : MonoBehaviour
 {
@@ -13,14 +15,24 @@ public class PlayerController : MonoBehaviour
     private Sprite holdSprite, throwSprite;
     [SerializeField] 
     private float cooldown;
+    [SerializeField] 
+    private List<Item> items = new List<Item>();
 
     private int _currentLayer;
     private float _currentCooldown;
+    private Item _currentItem;
     private Camera _camera;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _camera = GetComponent<Camera>();
+        GetRandomItem();
+    }
+
+    private void GetRandomItem()
+    {
+        _currentItem = items[Random.Range(0, items.Count)];
+        itemSprite.sprite = _currentItem.itemSprite;
     }
 
     // Update is called once per frame
@@ -74,7 +86,7 @@ public class PlayerController : MonoBehaviour
     {
         Vector2 mousePos = _camera.ScreenToWorldPoint(Mouse.current.position.value);
         var currentThrow = Instantiate(throwObject, throwPosition.transform.position, Quaternion.identity);
-        currentThrow.GetComponent<Throwable>().Throw(mousePos, _currentLayer);
+        currentThrow.GetComponent<Throwable>().Throw(mousePos, _currentLayer, _currentItem.itemSprite);
         
         ChangeHandSprite(true, mousePos);
     }
@@ -93,10 +105,12 @@ public class PlayerController : MonoBehaviour
         {
             handSprite.sprite = holdSprite;
             //change sprite of item
-            itemSprite.gameObject.transform.localScale = .15f * Vector3.one;
+            GetRandomItem();
+            itemSprite.sprite = _currentItem.itemSprite;
+            itemSprite.gameObject.transform.localScale = 1.1f * Vector3.one;
             itemSprite.gameObject.SetActive(true);
             LeanTween.cancel(itemSprite.gameObject);
-            LeanTween.scale(itemSprite.gameObject, .1f* Vector3.one, 0.4f).setEaseOutExpo();
+            LeanTween.scale(itemSprite.gameObject, Vector3.one, 0.4f).setEaseOutExpo();
             LeanTween.cancel(handSprite.gameObject);
             LeanTween.rotateLocal(handSprite.gameObject, new Vector3(0, 0, 0), 0.4f).setEaseOutExpo();
         }
