@@ -8,11 +8,14 @@ public class PlayerController : MonoBehaviour
     [SerializeField] 
     private GameObject throwObject, throwPosition;
     [SerializeField] 
-    private SpriteRenderer handSprite;
+    private SpriteRenderer handSprite, itemSprite;
     [SerializeField] 
     private Sprite holdSprite, throwSprite;
+    [SerializeField] 
+    private float cooldown;
 
     private int _currentLayer;
+    private float _currentCooldown;
     private Camera _camera;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -23,8 +26,9 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current.leftButton.wasPressedThisFrame && _currentCooldown <= 0)
         {
+            _currentCooldown = cooldown;
             Throw();
         }
 
@@ -38,6 +42,7 @@ public class PlayerController : MonoBehaviour
             {
                 ++_currentLayer;
             }
+            UIManager.instance.ChangeDistance(_currentLayer);
         }
         
         if (Mouse.current.scroll.y.value < 0)
@@ -49,6 +54,17 @@ public class PlayerController : MonoBehaviour
             else
             {
                 --_currentLayer;
+            }
+            UIManager.instance.ChangeDistance(_currentLayer);
+        }
+
+        if (_currentCooldown > 0)
+        {
+            _currentCooldown -= Time.deltaTime;
+
+            if (_currentCooldown <= 0)
+            {
+                ChangeHandSprite(false, Vector2.zero);
             }
         }
     }
@@ -68,13 +84,21 @@ public class PlayerController : MonoBehaviour
         if (thrown)
         {
             handSprite.sprite = throwSprite;
+            itemSprite.gameObject.SetActive(false);
             Vector2 dir = posThrown - new Vector2(handSprite.gameObject.transform.position.x, handSprite.gameObject.transform.position.y);
             LeanTween.cancel(handSprite.gameObject);
             LeanTween.rotateLocal(handSprite.gameObject, new Vector3(0, 0, Mathf.Clamp(Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 20f, -4, 8)), 0.4f).setEaseOutExpo();
         }
         else
         {
-            
+            handSprite.sprite = holdSprite;
+            //change sprite of item
+            itemSprite.gameObject.transform.localScale = .15f * Vector3.one;
+            itemSprite.gameObject.SetActive(true);
+            LeanTween.cancel(itemSprite.gameObject);
+            LeanTween.scale(itemSprite.gameObject, .1f* Vector3.one, 0.4f).setEaseOutExpo();
+            LeanTween.cancel(handSprite.gameObject);
+            LeanTween.rotateLocal(handSprite.gameObject, new Vector3(0, 0, 0), 0.4f).setEaseOutExpo();
         }
     }
 

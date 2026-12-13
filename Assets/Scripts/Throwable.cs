@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class Throwable : MonoBehaviour
 {
@@ -13,7 +14,7 @@ public class Throwable : MonoBehaviour
     private Rigidbody2D _rigidbody2D;
     private bool _hit = false;
     private int _layer;
-    private float _progress = 0f, _timeToLive = 1f, _finalScale;
+    private float _progress = 0f, _timeToLive = 1f, _finalScale, _rotateSpeed;
     private Vector2 _targetPos, _initPos;
 
     private List<GameObject> _hitables = new List<GameObject>();
@@ -47,7 +48,8 @@ public class Throwable : MonoBehaviour
                 _finalScale = 0.4f;
                 break;
         }
-        
+
+        _rotateSpeed = Random.Range(-360f, 360f);
         _timeToLive *= variation;
     }
 
@@ -87,6 +89,9 @@ public class Throwable : MonoBehaviour
                     break;
             }
         }
+
+        transform.localRotation =
+            Quaternion.Euler(0f, 0f, transform.localRotation.eulerAngles.z + _rotateSpeed * Time.deltaTime);
 
         if (_progress >= 3f)
         {
