@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public enum SoundType
 {
-    MENUMUSIC,
+    MUSIC,
     BADCHOICE1,
     BADCHOICE2,
     BADCHOICE3,
@@ -26,7 +26,6 @@ public enum SoundType
     RANDOM3,
     RANDOM4,
     RANDOM5,
-    GAMEMUSIC
 }
 [RequireComponent(typeof(AudioSource))]
 public class SoundManager : MonoBehaviour
