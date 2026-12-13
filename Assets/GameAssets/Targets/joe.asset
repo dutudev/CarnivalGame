@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TargetSO
   targetName: joe
   targetFront:
-  - {fileID: 21300000, guid: 1618ef4c3e4c9e334bb8f1ad239ab8b3, type: 3}
-  - {fileID: 21300000, guid: ed05a75f04b0fc8039cbbd76da39acbc, type: 3}
+  - {fileID: 3646632876243148957, guid: ad5d7d95c7bba724fa98fa998af67437, type: 3}
+  - {fileID: -149434595916248613, guid: 0a08a53a8310ddb419677cae16e0dc78, type: 3}
   targetMiddle:
-  - {fileID: 21300000, guid: baccf81c845bb62889ba157bb807e39e, type: 3}
-  - {fileID: 21300000, guid: e31193d48705b6a809469279b546338c, type: 3}
+  - {fileID: -645096929876213074, guid: e44e145b4c968444f8c465ca1df84d46, type: 3}
+  - {fileID: 4802881447409362614, guid: 4e8282a53df7c804290151847c07c007, type: 3}
   targetBack:
-  - {fileID: 21300000, guid: de0b069c387e3bc66ba635e3841122f2, type: 3}
-  - {fileID: 21300000, guid: 1e3273f75f896d1f7b7afc3a2047783e, type: 3}
+  - {fileID: 6408213081068505648, guid: ac42d9c4e08b1374c8e8a9248a562ee7, type: 3}
+  - {fileID: 1314517123564640915, guid: f72b02a409ce8f24bbd22f98ae13b3bd, type: 3}
