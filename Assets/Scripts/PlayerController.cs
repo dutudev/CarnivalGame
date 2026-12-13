@@ -20,12 +20,14 @@ public class PlayerController : MonoBehaviour
 
     private int _currentLayer;
     private float _currentCooldown;
+    private float _timer;
     private Item _currentItem;
     private Camera _camera;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _camera = GetComponent<Camera>();
+        _timer = 65f;
         GetRandomItem();
     }
 
@@ -79,6 +81,23 @@ public class PlayerController : MonoBehaviour
                 ChangeHandSprite(false, Vector2.zero);
             }
         }
+
+        if (_timer > 0)
+        {
+            _timer -= Time.deltaTime;
+            UIManager.instance.UpdateTimer(_timer);
+            if (_timer <= 0)
+            {
+                if (Jester.instance.GetHP() < 3)
+                {
+                    //win
+                }
+                else
+                {
+                    //lose
+                }
+            }
+        }
     }
 
 
@@ -86,7 +105,14 @@ public class PlayerController : MonoBehaviour
     {
         Vector2 mousePos = _camera.ScreenToWorldPoint(Mouse.current.position.value);
         var currentThrow = Instantiate(throwObject, throwPosition.transform.position, Quaternion.identity);
-        currentThrow.GetComponent<Throwable>().Throw(mousePos, _currentLayer, _currentItem.itemSprite);
+        if (mousePos.x >= 7.7f && mousePos.y <= -1f)
+        {
+            currentThrow.GetComponent<Throwable>().Throw(mousePos, -1, _currentItem.itemSprite, _currentItem);
+        }
+        else
+        {
+            currentThrow.GetComponent<Throwable>().Throw(mousePos, _currentLayer, _currentItem.itemSprite, _currentItem);
+        }
         
         ChangeHandSprite(true, mousePos);
     }

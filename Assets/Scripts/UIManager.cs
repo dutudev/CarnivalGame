@@ -5,7 +5,7 @@ using UnityEngine;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] 
-    private TMP_Text distanceText;
+    private TMP_Text distanceText, timerText;
     [SerializeField] 
     private RectTransform triangle;
     public static UIManager instance { get; private set; }
@@ -48,5 +48,11 @@ public class UIManager : MonoBehaviour
                 LeanTween.moveX(triangle, 158f, 0.5f * Mathf.Abs(158f - triangle.localPosition.x) / 158f).setEaseOutExpo();
                 break;
         }
+    }
+
+    public void UpdateTimer(float time)
+    {
+        
+        timerText.text = Mathf.RoundToInt(time).ToString();
     }
 }

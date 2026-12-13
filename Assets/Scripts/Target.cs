@@ -67,5 +67,8 @@ public class Target : MonoBehaviour
     {
         LeanTween.cancel(transform.parent.gameObject);
         LeanTween.scaleY(transform.parent.gameObject, 0, 0.6f).setEaseOutExpo();
+        DefaultSystemRender.CheckLoadedSceneNext(this);
+        //do sum shit
+        Destroy(gameObject, 2);
     }
 }
