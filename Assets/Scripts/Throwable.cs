@@ -16,7 +16,7 @@ public class Throwable : MonoBehaviour
     private int _layer;
     private float _progress = 0f, _timeToLive = 1f, _finalScale, _rotateSpeed;
     private Vector2 _targetPos, _initPos;
-
+    private Item _item;
     private List<GameObject> _hitables = new List<GameObject>();
 
     private void Awake()
@@ -25,9 +25,10 @@ public class Throwable : MonoBehaviour
         _rigidbody2D = GetComponent<Rigidbody2D>();
     }
 
-    public void Throw(Vector2 targetPos, int layer, Sprite sprite)
+    public void Throw(Vector2 targetPos, int layer, Sprite sprite, Item item)
     {
         _targetPos = targetPos;
+        _item = item;
         _spriteRenderer.sprite = sprite;
         if (_targetPos.y <= -2.68f) _targetPos.y = -2.68f;
         if (_targetPos.y >= 1.4f) _targetPos.y = 1.4f;
@@ -36,6 +37,10 @@ public class Throwable : MonoBehaviour
         float variation = Mathf.Abs(Mathf.Clamp(_initPos.x, -5.5f, 10f) - 4.5f) / 11f;
         switch (layer)
         {
+            case -1:
+                _timeToLive = 0.45f;
+                _finalScale = 0.85f;
+                break;
             case 0:
                 _timeToLive = 0.45f;
                 _finalScale = 0.8f;
@@ -78,17 +83,29 @@ public class Throwable : MonoBehaviour
         {
             _hit = true;
 
-            foreach (var hitable in _hitables)
+            for (int i = _hitables.Count - 1; i >= 0; i--)
             {
+                var hitable = _hitables[i];
                 var yo = hitable.GetComponent<Target>();
-                if (yo?.GetLayer() == _layer)
+                if (_layer != -1)
                 {
-                    yo.Hit();
+                    if (yo?.GetLayer() == _layer)
+                    {
+                        yo.Hit();
+                    } 
                 }
+                else
+                {
+                    Jester.instance.Hit(_item);
+                }
+                
             }
             
             switch (_layer)
             {
+                case -1:
+                    _spriteRenderer.sortingOrder = 16;
+                    break;
                 case 0:
                     _spriteRenderer.sortingOrder = 3;
                     break;
