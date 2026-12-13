@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Target : MonoBehaviour
 {
-
+    [SerializeField]
     private TargetSO _target;
 
     private bool _direction; // true-spre dreapta, false-stanga
@@ -12,7 +12,7 @@ public class Target : MonoBehaviour
         
     }
 
-    public void Init(TargetSO target, bool dir)
+    public void Init(TargetSO target, bool dir, int layer, bool good)
     {
         _direction = dir;
         _target = target;
