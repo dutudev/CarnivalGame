@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
 
 public class PlayerController : MonoBehaviour
@@ -90,11 +91,11 @@ public class PlayerController : MonoBehaviour
             {
                 if (Jester.instance.GetHP() < 3)
                 {
-                    //win
+                    SceneManager.LoadScene("Win");
                 }
                 else
                 {
-                    //lose
+                    SceneManager.LoadScene("Lose");
                 }
             }
         }

@@ -47,16 +47,33 @@ public class Jester : MonoBehaviour
         {
             _hp--;
             _hp = Mathf.Clamp(_hp, 0, jesters.Count - 1);
+            SoundManager.PlaySound(SoundType.JESTERHITGOOD1);
         }
         else
         {
             _hp++;
             _hp = Mathf.Clamp(_hp, 0, jesters.Count - 1);
+            SoundManager.PlaySound(SoundType.JESTERHITBAD);
         }
         UpdateJester();
     }
-    
 
+    public void hititem(bool ok)
+    {
+        if (!ok)
+        {
+            _hp--;
+            _hp = Mathf.Clamp(_hp, 0, jesters.Count - 1);
+            SoundManager.PlayRandomGood();
+        }
+        else
+        {
+            _hp++;
+            _hp = Mathf.Clamp(_hp, 0, jesters.Count - 1);
+            SoundManager.PlayRandomBad();
+            UpdateJester();
+        }
+    }
     void UpdateJester()
     {
         LeanTween.cancel(gameObject);

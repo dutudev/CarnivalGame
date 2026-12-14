@@ -4,7 +4,7 @@ public class Target : MonoBehaviour
 {
     [SerializeField]
     private TargetSO _target;
-
+    private bool _good;
     private SpriteRenderer _spriteRenderer;
     private bool _direction; // true-spre dreapta, false-stanga
 
@@ -18,6 +18,7 @@ public class Target : MonoBehaviour
 
     public void Init(bool dir, int layer, bool good)
     {
+        _good = good;
         _direction = dir;
         _layer = layer;
         switch (layer)
@@ -68,7 +69,8 @@ public class Target : MonoBehaviour
         LeanTween.cancel(transform.parent.gameObject);
         LeanTween.scaleY(transform.parent.gameObject, 0, 0.6f).setEaseOutExpo();
         DefaultSystemRender.CheckLoadedSceneNext(this);
-        //do sum shit
+        Jester.instance.hititem(_good);
+
         Destroy(gameObject, 2);
     }
 }
